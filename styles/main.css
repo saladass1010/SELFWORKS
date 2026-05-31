@@ -1,0 +1,1137 @@
+/* ============================================
+   SECTION 1: CSS Variables, Reset, Base styles
+   ============================================ */
+
+:root {
+  --cream: #FBF2E7;
+  --flesh: #E8A288;
+  --coral: #D45A48;
+  --dark-red: #7A2C2C;
+  --deep-blood: #3A0E0E;
+  --text-dark: #3A1A0A;
+  --text-medium: #6B3522;
+  --text-light: #9B4A28;
+  --gold: #C4955A;
+  --warm-brown: #5C2D1A;
+  --bg-card: #FFFBF7;
+  --transition-slow: 0.6s ease;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", -apple-system, sans-serif;
+  background-color: var(--cream);
+  color: var(--text-dark);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color var(--transition-slow);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ============================================
+   SECTION 2: Navigation
+   ============================================ */
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(251, 242, 231, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 12px rgba(60, 25, 10, 0.08);
+}
+
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--coral);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: var(--text-medium);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0;
+  height: 2px;
+  background: var(--coral);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--coral);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* ============================================
+   SECTION 3: Common Section Styles
+   ============================================ */
+
+section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+h2 {
+  text-align: center;
+  color: var(--dark-red);
+  font-size: 2rem;
+  margin-bottom: 2.5rem;
+  font-weight: 700;
+}
+
+/* ============================================
+   SECTION 4: Hero
+   ============================================ */
+
+#hero {
+  text-align: center;
+  padding-top: 3rem;
+  padding-bottom: 4rem;
+}
+
+#hero h1 {
+  font-size: 2.8rem;
+  color: var(--dark-red);
+  margin-bottom: 0.75rem;
+  font-weight: 800;
+}
+
+.hero-tagline {
+  color: var(--text-light);
+  font-size: 1.15rem;
+  margin-bottom: 2rem;
+  font-weight: 400;
+}
+
+.hero-image {
+  max-width: 900px;
+  width: 100%;
+  border-radius: 16px;
+  margin: 0 auto 2.5rem;
+  box-shadow: 0 8px 30px rgba(60, 25, 10, 0.12);
+  overflow: hidden;
+}
+
+.hero-image img {
+  width: 100%;
+  border-radius: inherit;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-block;
+  background: var(--coral);
+  color: #fff;
+  padding: 0.85rem 2.5rem;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: var(--dark-red);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  display: inline-block;
+  background: transparent;
+  color: var(--coral);
+  padding: 0.85rem 2.5rem;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: 2px solid var(--coral);
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--coral);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   SECTION 5: Menu Grid
+   ============================================ */
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.menu-item {
+  background: var(--bg-card);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(60, 25, 10, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.menu-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 28px rgba(60, 25, 10, 0.15);
+}
+
+.menu-item img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.menu-item-content {
+  padding: 1.25rem;
+}
+
+.menu-item h3,
+.menu-item-content h3 {
+  color: var(--dark-red);
+  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
+}
+
+.menu-item > h3 {
+  padding: 1.25rem 1.25rem 0;
+}
+
+.menu-item > p {
+  padding: 0.35rem 1.25rem 1.25rem;
+}
+
+.menu-item p,
+.menu-item-content p {
+  color: var(--text-medium);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* ============================================
+   SECTION 6: About
+   ============================================ */
+
+.about-content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 3rem;
+}
+
+.about-text {
+  flex: 1;
+}
+
+.about-text p {
+  color: var(--text-medium);
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+.about-image {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.about-image img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(60, 25, 10, 0.12);
+  transition: filter var(--transition-slow), transform var(--transition-slow);
+}
+
+.caption {
+  text-align: center;
+  color: var(--text-light);
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+/* ============================================
+   SECTION 7: Reviews
+   ============================================ */
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.review-card {
+  background: var(--bg-card);
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(60, 25, 10, 0.06);
+}
+
+.review-card .stars {
+  color: #C4955A;
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+  letter-spacing: 2px;
+}
+
+.review-text {
+  color: var(--text-medium);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 0.75rem;
+}
+
+.review-card .review-author {
+  color: var(--text-light);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* ============================================
+   SECTION 8: Contact
+   ============================================ */
+
+.contact-info {
+  max-width: 600px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(60, 25, 10, 0.08);
+}
+
+.contact-item {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(60, 25, 10, 0.06);
+}
+
+.contact-item:last-child {
+  border-bottom: none;
+}
+
+.contact-label {
+  min-width: 80px;
+  color: var(--dark-red);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.contact-value {
+  color: var(--text-medium);
+  font-size: 0.95rem;
+}
+
+.phone-number {
+  color: var(--coral);
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+/* ============================================
+   SECTION 9: Hiring
+   ============================================ */
+
+.hiring-content {
+  max-width: 500px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(60, 25, 10, 0.08);
+}
+
+.hiring-content p {
+  color: var(--text-medium);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.hiring-content ul {
+  padding: 0;
+}
+
+.hiring-content li {
+  color: var(--text-medium);
+  font-size: 0.95rem;
+  padding: 0.4rem 0;
+  list-style: none;
+}
+
+.hiring-phone {
+  color: var(--text-medium);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* ============================================
+   SECTION 9B: Homepage Feature Cards
+   ============================================ */
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.feature-card {
+  background: var(--bg-card);
+  padding: 2rem;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(60, 25, 10, 0.06);
+  transition: transform 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+}
+
+.feature-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.feature-card h3 {
+  color: var(--dark-red);
+  font-size: 1.15rem;
+  margin-bottom: 0.6rem;
+}
+
+.feature-card p {
+  color: var(--text-medium);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* ============================================
+   SECTION 9C: Homepage Mini Menu Preview
+   ============================================ */
+
+.mini-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.mini-menu-card {
+  background: var(--bg-card);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(60, 25, 10, 0.06);
+  transition: transform 0.3s ease;
+}
+
+.mini-menu-card:hover {
+  transform: translateY(-4px);
+}
+
+.mini-menu-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.mini-menu-card .mini-menu-info {
+  padding: 1rem 1.25rem;
+}
+
+.mini-menu-card h4 {
+  color: var(--dark-red);
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+.mini-menu-card p {
+  color: var(--text-medium);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+/* ============================================
+   SECTION 9D: Story Teaser & CTA Banner
+   ============================================ */
+
+.story-teaser {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.story-teaser p {
+  color: var(--text-medium);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.cta-banner {
+  text-align: center;
+  background: linear-gradient(135deg, var(--dark-red), var(--deep-blood));
+  color: #fff;
+  padding: 2.5rem 2rem;
+  border-radius: 16px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.cta-banner h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+}
+
+.cta-banner p {
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+  opacity: 0.9;
+}
+
+.btn-light {
+  display: inline-block;
+  background: #fff;
+  color: var(--dark-red);
+  padding: 0.75rem 2rem;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-light:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+/* ============================================
+   SECTION 9E: Menu Category Tags
+   ============================================ */
+
+.menu-categories {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2.5rem;
+}
+
+.menu-cat-tag {
+  display: inline-block;
+  padding: 0.5rem 1.25rem;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  background: var(--bg-card);
+  color: var(--text-medium);
+  border: 1.5px solid rgba(60,25,10,0.1);
+  transition: all 0.25s ease;
+}
+
+.menu-cat-tag:hover,
+.menu-cat-tag.active {
+  background: var(--coral);
+  color: #fff;
+  border-color: var(--coral);
+}
+
+.menu-section-title {
+  font-size: 1.3rem;
+  color: var(--dark-red);
+  margin: 2.5rem 0 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid rgba(122,44,44,0.12);
+}
+
+.menu-section-title:first-of-type {
+  margin-top: 0;
+}
+
+/* ============================================
+   SECTION 9F: About Page Expanded
+   ============================================ */
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.value-card {
+  background: var(--bg-card);
+  padding: 1.75rem;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(60, 25, 10, 0.05);
+}
+
+.value-card .value-icon {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.value-card h3 {
+  color: var(--dark-red);
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+}
+
+.value-card p {
+  color: var(--text-medium);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/* ============================================
+   SECTION 9G: Reviews Rating Summary
+   ============================================ */
+
+.rating-summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  background: var(--bg-card);
+  padding: 1.5rem 2.5rem;
+  border-radius: 16px;
+  max-width: 500px;
+  margin: 0 auto 2.5rem;
+  box-shadow: 0 4px 16px rgba(60, 25, 10, 0.05);
+}
+
+.rating-big {
+  text-align: center;
+}
+
+.rating-number {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--dark-red);
+  line-height: 1;
+}
+
+.rating-stars-big {
+  color: var(--gold);
+  font-size: 1.3rem;
+  letter-spacing: 2px;
+  margin-top: 0.3rem;
+}
+
+.rating-divider {
+  width: 1px;
+  height: 50px;
+  background: rgba(60,25,10,0.1);
+}
+
+.rating-detail {
+  font-size: 0.9rem;
+  color: var(--text-medium);
+  line-height: 1.7;
+}
+
+.rating-detail strong {
+  color: var(--dark-red);
+}
+
+/* ============================================
+   SECTION 9H: Contact FAQ
+   ============================================ */
+
+.faq-list {
+  max-width: 700px;
+  margin: 2.5rem auto 0;
+}
+
+.faq-item {
+  background: var(--bg-card);
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 0.75rem;
+  box-shadow: 0 2px 10px rgba(60, 25, 10, 0.04);
+  cursor: default;
+}
+
+.faq-item h4 {
+  color: var(--dark-red);
+  font-size: 0.95rem;
+  margin-bottom: 0.35rem;
+}
+
+.faq-item p {
+  color: var(--text-medium);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/* ============================================
+   SECTION 9I: Hiring Benefits
+   ============================================ */
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.benefit-item {
+  background: var(--bg-card);
+  padding: 1.25rem;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(60, 25, 10, 0.04);
+}
+
+.benefit-item .benefit-icon {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.benefit-item h4 {
+  color: var(--dark-red);
+  font-size: 0.95rem;
+  margin-bottom: 0.3rem;
+}
+
+.benefit-item p {
+  color: var(--text-medium);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.job-list {
+  margin: 1.5rem 0;
+}
+
+.job-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1.25rem;
+  background: var(--bg-card);
+  border-radius: 10px;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 2px 8px rgba(60, 25, 10, 0.03);
+}
+
+.job-title {
+  font-weight: 600;
+  color: var(--text-dark);
+  font-size: 0.95rem;
+}
+
+.job-detail {
+  color: var(--text-light);
+  font-size: 0.85rem;
+}
+
+/* ============================================
+   SECTION 10: Footer
+   ============================================ */
+
+footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-medium);
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+
+/* ============================================
+   SECTION 11: Anomaly Keyframes
+   ============================================ */
+
+/* CardTremor - subtle card shake with rotation (~4s) */
+@keyframes cardTremor {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  30% { transform: translate(0.5px, 0.3px) rotate(0.05deg); }
+  60% { transform: translate(-0.3px, -0.5px) rotate(-0.03deg); }
+  90% { transform: translate(0.2px, 0.1px) rotate(0.02deg); }
+}
+
+/* TextTremor - almost imperceptible inline text jitter */
+@keyframes textTremor {
+  0%, 100% { transform: translate(0, 0); }
+  30% { transform: translate(0.4px, -0.2px); }
+  60% { transform: translate(-0.3px, 0.2px); }
+}
+
+/* PhonePulse - low-key terminal trigger emphasis */
+@keyframes phonePulse {
+  0%, 100% { text-shadow: 0 0 0 rgba(122, 44, 44, 0); }
+  50% { text-shadow: 0 0 8px rgba(122, 44, 44, 0.32); }
+}
+
+/* GlobalShake - page-wide 1-2px jitter (~0.8s, played once) */
+@keyframes globalShake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(1px, -1px); }
+  40% { transform: translate(-1px, 0.5px); }
+  60% { transform: translate(0.5px, 1px); }
+  80% { transform: translate(-0.5px, -0.5px); }
+}
+
+/* Noise - opacity pulse for overlay grain */
+@keyframes noise {
+  0%, 100% { opacity: 0.03; }
+  50% { opacity: 0.06; }
+}
+
+/* Drift - floating text fragment animation (~8s) */
+@keyframes drift {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  20% { opacity: 0.6; }
+  80% { opacity: 0.6; }
+  100% { transform: translate(-30px, -60px) rotate(5deg); opacity: 0; }
+}
+
+/* IseeShake - I SEE YOU text layer jitter (~1.5s) */
+@keyframes iseeShake {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-2px, 1px); }
+  30% { transform: translate(1.5px, -1.5px); }
+  60% { transform: translate(-1px, 2px); }
+  80% { transform: translate(2px, -0.5px); }
+}
+
+/* ============================================
+   SECTION 12: Anomaly Classes (applied by JS)
+   ============================================ */
+
+/* Image distortion levels */
+.img-distort-lv1 {
+  filter: hue-rotate(5deg) saturate(1.1);
+}
+
+.img-distort-lv2 {
+  filter: hue-rotate(15deg) saturate(0.85) drop-shadow(0 0 3px rgba(74,21,21,0.2));
+}
+
+.img-distort-lv3 {
+  filter: hue-rotate(30deg) saturate(0.7) drop-shadow(0 0 8px rgba(138,58,58,0.35)) contrast(1.1);
+}
+
+/* Text glitch: ::after repeats a character using data-glitch attribute */
+.menu-desc-glitched::after {
+  content: attr(data-glitch);
+  position: relative;
+  color: var(--text-medium);
+  display: inline;
+  margin-left: -0.1em;
+  animation: textTremor 3s ease-in-out infinite;
+}
+
+/* Review card haunted animation */
+.review-card-haunted {
+  animation: cardTremor 4s ease-in-out infinite;
+}
+
+/* Global page shake (applied to body, auto-removed after 800ms) */
+body.global-shake {
+  animation: globalShake 0.8s ease-in-out;
+}
+
+/* Background corruption levels */
+body.bg-corrupted {
+  background-color: #F0D8C4;
+}
+
+body.bg-deep-corrupted {
+  background-color: #E2C4AC;
+}
+
+/* Phone number highlight */
+.phone-pulse {
+  color: var(--dark-red);
+  animation: phonePulse 2s ease-in-out infinite;
+}
+
+/* Static ending: keep layout, replace visible copy through JS. */
+body.iseeyou-static-mode,
+body.iseeyou-static-mode * {
+  color: #B00000 !important;
+  text-shadow: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+body.iseeyou-static-mode a,
+body.iseeyou-static-mode .phone-number {
+  text-decoration-color: #B00000 !important;
+}
+
+body.iseeyou-static-mode .menu-desc-glitched::after {
+  content: none !important;
+}
+
+/* ============================================
+   SECTION 13: I SEE YOU Static Mode
+   ============================================ */
+
+.iseeyou-static-mode,
+.iseeyou-static-mode * {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+
+.iseeyou-static-mode {
+  background-color: #000;
+  color: #111;
+  overflow-y: scroll;
+  cursor: default;
+}
+
+.iseeyou-static-mode nav,
+.iseeyou-static-mode footer,
+.iseeyou-static-mode .hero-buttons,
+.iseeyou-static-mode .btn-primary,
+.iseeyou-static-mode .btn-secondary {
+  pointer-events: none;
+}
+
+/* ============================================
+   SECTION 14: I SEE YOU Overlay (legacy, removed on trigger)
+   ============================================ */
+
+#iseeyou-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: linear-gradient(135deg, #5C1E1E 0%, #150303 50%, #000 100%);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: default;
+  user-select: none;
+}
+
+#iseeyou-overlay.active {
+  display: flex;
+}
+
+/* SVG noise texture overlay */
+.iseeyou-noise {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.4'/%3E%3C/svg%3E");
+  background-size: 128px 128px;
+  animation: noise 0.15s infinite;
+  pointer-events: none;
+}
+
+/* I SEE YOU text layer */
+.iseeyou-text-layer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.iseeyou-text-layer span {
+  font-family: "PingFang SC", "Microsoft YaHei", monospace;
+  font-weight: 900;
+  color: var(--flesh);
+  text-shadow: 0 0 20px rgba(232, 116, 97, 0.5);
+  white-space: nowrap;
+  animation: iseeShake 1.5s ease-in-out infinite;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+/* Floating fragment layer */
+.iseeyou-fragments {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.iseeyou-fragments .fragment {
+  position: absolute;
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: rgba(255, 182, 163, 0.4);
+  animation: drift 8s ease-in infinite;
+  white-space: nowrap;
+}
+
+/* ============================================
+   SECTION 14: Responsive Layout
+   ============================================ */
+
+@media (max-width: 900px) {
+  .nav-inner {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .nav-links {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+  }
+
+  section {
+    padding: 3rem 1.5rem;
+  }
+
+  #hero h1 {
+    font-size: 2.25rem;
+  }
+
+  .menu-grid,
+  .reviews-grid,
+  .features-grid,
+  .values-grid,
+  .benefits-grid,
+  .mini-menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-content {
+    flex-direction: column;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 560px) {
+  nav {
+    padding: 0.85rem 1rem;
+  }
+
+  .logo {
+    font-size: 1.3rem;
+  }
+
+  .nav-links a {
+    font-size: 0.9rem;
+  }
+
+  section {
+    padding: 2.5rem 1rem;
+  }
+
+  h2 {
+    font-size: 1.65rem;
+    margin-bottom: 1.75rem;
+  }
+
+  #hero h1 {
+    font-size: 1.9rem;
+  }
+
+  .hero-tagline {
+    font-size: 1rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    text-align: center;
+    padding-inline: 1.5rem;
+  }
+
+  .contact-info,
+  .hiring-content {
+    padding: 1.5rem;
+  }
+
+  .contact-item {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .contact-label {
+    min-width: 0;
+  }
+
+  .iseeyou-text-layer {
+    padding: 1rem;
+  }
+
+  .iseeyou-text-layer span {
+    font-size: 2rem !important;
+  }
+}
